@@ -2,131 +2,229 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff5a3c">
 <meta name="robots" content="noindex, nofollow">
 <title>Calendario de franquicias 2027</title>
 <style>
-:root{color-scheme:light;--ink:#172d40;--muted:#526778;--line:#dce5eb;--paper:#f3f6f8;--accent:#0b6a60;--critical:#984414;--label:215px;font:16px/1.5 system-ui,sans-serif}
+:root{
+  color-scheme:light;
+  --ink:#172d40; --muted:#526778; --line:#dce5eb; --paper:#f3f6f8;
+  --accent:#0b6a60; --critical:#984414; --brand:#ff5a3c; --brand-dark:#cc3a21;
+  --label:215px;
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink)}
-header{background:#ff5a3c;color:#202124;padding:34px max(24px,calc((100vw - 1200px)/2)) 36px;border-bottom:4px solid #cc3a21}
-.kicker{margin:0;color:inherit;font-size:.84rem;letter-spacing:.08em;font-weight:650;text-transform:uppercase}
-h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.04;letter-spacing:-.045em;margin:10px 0 0;max-width:820px;text-wrap:balance}
-main{max-width:1248px;margin:auto;padding:20px 24px 36px}
-.toolbar,.left,.right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.toolbar{justify-content:space-between;margin-bottom:14px}
-button,input,select{font:inherit;color:inherit}
+header{background:var(--brand);padding:20px 16px 22px;border-bottom:4px solid var(--brand-dark)}
+.kicker{margin:0;font-size:.72rem;letter-spacing:.07em;font-weight:700;text-transform:uppercase;color:#3a1c12}
+h1{font-size:clamp(1.55rem,6.4vw,3.3rem);line-height:1.05;letter-spacing:-.035em;margin:8px 0 0;max-width:22ch;color:#20140f;text-wrap:balance}
+main{max-width:1248px;margin:0 auto;padding:14px 14px 30px}
+
+/* ---------- barra de filtros: móvil primero ---------- */
+.toolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:#e4ebf0;border-radius:10px}
+#timelineButton{display:none}
+.switch button{min-height:44px;border:0;background:transparent;border-radius:8px;font:inherit;font-size:.92rem;font-weight:650;color:inherit}
+.switch [aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #14273b26}
+.filters{display:grid;gap:8px}
+input[type=search],select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #c8d6df;border-radius:10px;background:#fff;font:inherit;font-size:16px;color:inherit}
 button,select{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,.scroll:focus-visible{outline:3px solid #127369;outline-offset:3px}
-.switch{display:flex;padding:3px;background:#e4ebf0;border-radius:10px}
-.switch button{border:0;background:transparent;padding:7px 13px;border-radius:7px;font-size:.9rem;font-weight:650}
-.switch [aria-pressed=true]{background:white;box-shadow:0 1px 3px #14273b26}
-input[type=search],select{padding:8px 11px;border:1px solid #c8d6df;border-radius:8px;background:white;min-width:0;font-size:.9rem}
-.check{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.88rem}
-.check input{accent-color:var(--accent)}
-.surface{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
- .scroll{overflow:auto;scrollbar-color:#8199ab #eff4f7}
-.line{display:grid;grid-template-columns:var(--label) minmax(1848px,1fr);min-width:calc(var(--label) + 1848px)}
-.heading{background:#e8eff4;text-transform:uppercase;letter-spacing:.04em;font-size:.73rem;font-weight:750}
-.name{position:sticky;left:0;z-index:2;background:white;display:flex;align-items:center;padding:8px 14px;font-weight:650;font-size:.89rem;border-right:1px solid #becdd8;box-shadow:4px 0 7px #172d4010}
-.heading .name{background:#e8eff4;font-size:inherit}
-.months{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
-.month{border-right:1px solid #b6c8d6;text-align:center;min-width:0}
-.month strong{display:block;padding:9px 3px;color:#213b50}
-.weeks,.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.weeks span{letter-spacing:0;font-size:.68rem;text-transform:none;padding:6px 0;border-top:1px solid #cad8e2;border-right:1px solid #d5e0e8;color:#435b6d;background:#f4f8fa}
-.weeks span:last-child{border-right:0}
-.row{border-top:1px solid var(--line)}
-.track{position:relative;min-height:64px;background:#fff}
-.slots{grid-template-columns:repeat(44,minmax(0,1fr));position:relative;min-height:64px}
-.slot{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px 23px;border-right:1px solid #edf2f5}
-.slot:nth-child(8n+1),.slot:nth-child(8n+2),.slot:nth-child(8n+3),.slot:nth-child(8n+4){background:#f4f8fb}
-.slot:nth-child(4n){border-right-color:#c3d2de}
-.bar{position:absolute;bottom:7px;height:13px;padding:0 6px;border-radius:4px;color:white;font-size:.65rem;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dot{border:1px solid #bdceda;background:#fff;color:#1b405d;min-width:30px;min-height:25px;padding:1px 4px;border-radius:6px;font-size:.77rem;line-height:1;font-weight:750;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px #14273b18}
-.dot.month-marker{position:absolute;top:5px;width:calc(100% / 11 - 12px);margin-left:6px;color:#0b5b51;border-color:#94bfb7;background:#e8f5f0}
-.dot.month-marker:hover,.dot.month-marker:focus-visible{color:white;background:#0b5b51}
-.bar.ongoing{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
-.dot.critical{background:#fff0e4;color:#80350d;border-color:#da9d74}
-.dot:hover,.dot:focus-visible{background:#172d40;color:white;border-color:#172d40}
-.dot.critical:hover,.dot.critical:focus-visible{background:#8c3d17;border-color:#8c3d17}
+button:focus-visible,input:focus-visible,select:focus-visible,.scroll:focus-visible{outline:3px solid #127369;outline-offset:2px}
+.check{display:flex;align-items:center;gap:9px;min-height:44px;font-size:.92rem;padding:0 2px}
+.check input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.surface{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.empty{padding:18px 16px;margin:0;color:var(--muted);font-size:.9rem}
+.inline-link{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- tablero por meses (móvil y tablet estrecha) ---------- */
+.monthnav{display:flex;gap:7px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfdfe;scrollbar-width:none}
+.monthnav::-webkit-scrollbar{display:none}
+.monthnav button{flex:0 0 auto;min-height:40px;padding:0 14px;border:1px solid #c8d6df;border-radius:999px;background:#fff;font:inherit;font-size:.85rem;font-weight:650;color:inherit;white-space:nowrap}
+.monthnav button .n{margin-left:7px;padding:1px 6px;border-radius:999px;background:#eef3f7;color:#40586b;font-weight:700;font-variant-numeric:tabular-nums}
+.monthnav button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.monthnav button[aria-pressed=true] .n{background:#2c455c;color:#dbe8f1}
+.monthnav button.is-empty{color:#7f95a6;border-style:dashed}
+.monthnav button.is-empty .n{background:#f4f7f9;color:#8799a7}
+.monthnav button[aria-pressed=true].is-empty{color:#dfeaf1;border-style:solid}
+.monthhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 14px 0}
+.monthhead h2{margin:0;font-size:1.02rem;letter-spacing:-.02em}
+.monthhead span{color:var(--muted);font-size:.78rem}
+.ruler{display:grid;grid-template-columns:repeat(4,1fr);margin:9px 14px 0;font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;color:#4a6274;text-align:center}
+.ruler span{padding:4px 0;border-top:1px solid #cad8e2;border-right:1px solid #e2ebf1}
+.ruler span:last-child{border-right:0}
+.mrows{padding:0 14px 8px}
+.mcard{padding:13px 0;border-top:1px solid var(--line)}
+.mcard:first-child{border-top:1px solid var(--line)}
+.mcard h3{margin:0 0 10px;font-size:.9rem;font-weight:700;letter-spacing:-.01em}
+.mtrack{position:relative;height:10px;background:#edf2f6;border-radius:999px;overflow:hidden}
+.mtrack i{position:absolute;top:0;height:10px;border-radius:999px}
+.mtrack i.from-left{border-top-left-radius:0;border-bottom-left-radius:0}
+.mtrack i.to-right{border-top-right-radius:0;border-bottom-right-radius:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;max-width:100%;padding:6px 12px 6px 7px;border:1px solid #bdceda;border-radius:999px;background:#fff;font:inherit;font-size:.82rem;font-weight:600;color:inherit;text-align:left}
+.chip b{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 5px;border-radius:999px;background:#e8eff4;font-size:.76rem;font-variant-numeric:tabular-nums}
+.chip.critical{border-color:#da9d74;background:#fff4ec;color:#7a3411}
+.chip.critical b{background:#f7dcc8}
+.chip.monthonly b{background:#e2f3ee;color:#0b5b51;padding:0 8px}
+.mlegend{display:flex;flex-wrap:wrap;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+
+/* ---------- agenda ---------- */
+.agenda{padding:0 14px}
+.agenda-group + .agenda-group{margin-top:4px}
+.agenda-group h2{margin:0 -14px;padding:10px 14px;background:#e8eff4;border-block:1px solid #d5e0e8;font-size:.92rem}
+.agenda-group:first-child h2{border-top:0}
+.agenda-item{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.agenda-item:last-child{border-bottom:0}
+.agenda-item time,.agenda-item > span{color:var(--muted);font-size:.8rem}
+.agenda-item strong{font-size:.92rem}
+.agenda-item small{display:block;color:var(--muted);font-size:.8rem}
+.description{margin:2px 0 0;font-size:.84rem}
+.badge{color:var(--critical);font-weight:650;font-size:.76rem}
+
+/* ---------- pies ---------- */
+.weeknav{display:none}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px;color:var(--muted);font-size:.82rem}
+.legend{display:flex;align-items:center;gap:8px}
 .legend-dot{display:inline-block;width:10px;height:10px;border:1px solid #7895ab;border-radius:3px;background:#fff}
 .legend-dot.critical{background:#fff0e4;border-color:#aa5322}
-.weeknav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;color:var(--muted);font-size:.84rem}
-.weeknav label{display:flex;align-items:center;gap:7px}
+.notes{margin-top:8px;display:grid;gap:4px;padding:12px 14px;border-left:3px solid var(--critical);background:#fffaf5;border-radius:4px;font-size:.85rem}
+.notes p{margin:0}
+
+/* ---------- detalle y tooltip ---------- */
+dialog{width:100%;max-width:460px;max-height:86dvh;margin:auto auto 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);border-top-left-radius:18px;border-top-right-radius:18px;border-bottom-left-radius:0;border-bottom-right-radius:0;color:var(--ink);background:#fff;box-shadow:0 -10px 40px #14273b36;overflow:auto}
+dialog::backdrop{background:#14273b75}
+dialog h2{margin:6px 0;line-height:1.15;font-size:1.15rem}
+dialog p{margin:8px 0}
+dialog time{color:var(--muted);font-size:.8rem}
+dialog button{border:1px solid var(--line);border-radius:10px;background:#edf3f7;padding:11px 16px;margin-top:12px;font:inherit;font-weight:600}
 .tooltip{position:fixed;z-index:5;pointer-events:none;width:min(315px,calc(100vw - 24px));padding:13px 15px;border-radius:10px;background:#14273b;color:#fff;box-shadow:0 8px 24px #14273b45;border:1px solid #496378;font-size:.86rem}
 .tooltip time{color:#b6dfec;font-size:.75rem}
 .tooltip strong{display:block;font-size:.96rem;margin:3px 0}
 .tooltip p{margin:5px 0 0;color:#e3edf4}
 .tooltip .badge{color:#ffd4b6}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:10px 2px;color:var(--muted);font-size:.84rem}
-.legend{display:flex;align-items:center;gap:8px}
-
-.notes{margin-top:8px;display:grid;gap:4px;padding:12px 15px;border-left:3px solid var(--critical);background:#fffaf5;border-radius:4px;font-size:.88rem}
-.notes p{margin:0}
-.agenda{padding:0 17px}
-.agenda-group + .agenda-group{margin-top:5px}
-.agenda-group h2{margin:0 -17px;padding:10px 17px;background:#e8eff4;border-block:1px solid #d5e0e8;font-size:.95rem}
-.agenda-group:first-child h2{border-top:0}
-.agenda-item > span{color:var(--muted);font-size:.88rem}
-.agenda-item{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.agenda-item:last-child{border-bottom:0}
-.agenda-item time{color:var(--muted);font-size:.88rem}
-.description{margin:4px 0;font-size:.86rem;color:var(--ink)}
-.agenda-item small{display:block;color:var(--muted)}
-.badge{color:var(--critical);font-weight:650;font-size:.78rem}
-.empty{padding:18px;margin:0;color:var(--muted)}
-dialog{border:1px solid var(--line);border-radius:14px;padding:22px;width:min(460px,calc(100% - 32px));color:var(--ink);box-shadow:0 12px 55px #14273b36}
-dialog::backdrop{background:#14273b75}
-dialog h2{margin:6px 0;line-height:1.15}
-dialog p{margin:8px 0}
-dialog button{border:1px solid var(--line);border-radius:8px;background:#edf3f7;padding:7px 12px;margin-top:12px}
 [hidden]{display:none!important}
-@media(max-width:650px){:root{--label:140px}header{padding:26px 17px}main{padding:16px 12px}.toolbar{align-items:flex-start}.right{gap:8px}.right input[type=search]{width:100%}.right select{max-width:100%}.name{padding:6px 8px;font-size:.78rem}.agenda-item{grid-template-columns:1fr;gap:3px}}
+
+/* ================= de aquí para arriba: móvil ================= */
+@media (min-width:760px){
+  header{padding:34px max(24px,calc((100vw - 1200px)/2)) 36px}
+  h1{max-width:820px;font-size:clamp(2rem,4vw,3.3rem)}
+  main{padding:20px 24px 36px}
+  .toolbar{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+  .switch{grid-template-columns:auto auto auto;flex:0 0 auto;width:auto}
+  #timelineButton{display:block}
+  .switch button{padding:0 14px;min-height:38px;font-size:.9rem}
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  input[type=search]{width:auto;min-width:230px;min-height:38px;font-size:.9rem;padding:8px 11px}
+  select{width:auto;min-height:38px;font-size:.9rem;padding:8px 11px}
+  .check{min-height:38px;font-size:.88rem}
+  .check input{width:16px;height:16px}
+  #mobile{max-width:940px;margin:0 auto}
+  .monthnav{padding:12px 18px}
+  .monthhead{padding:15px 18px 0}
+  .monthhead h2{font-size:1.12rem}
+  .ruler{margin:10px 18px 0;font-size:.7rem}
+  .mrows{padding:0 18px 12px}
+  .mcard{padding:15px 0}
+  .mcard h3{font-size:.95rem}
+  .chip{font-size:.85rem;min-height:40px}
+  .mlegend{padding:12px 18px 14px;font-size:.8rem}
+  .weeknav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;color:var(--muted);font-size:.84rem}
+  .weeknav label{display:flex;align-items:center;gap:7px}
+
+  .scroll{overflow:auto;scrollbar-color:#8199ab #eff4f7}
+  .line{display:grid;grid-template-columns:var(--label) minmax(1848px,1fr);min-width:calc(var(--label) + 1848px)}
+  .heading{background:#e8eff4;text-transform:uppercase;letter-spacing:.04em;font-size:.73rem;font-weight:750}
+  .name{position:sticky;left:0;z-index:2;background:white;display:flex;align-items:center;padding:8px 14px;font-weight:650;font-size:.89rem;border-right:1px solid #becdd8;box-shadow:4px 0 7px #172d4010}
+  .heading .name{background:#e8eff4;font-size:inherit}
+  .months{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+  .month{border-right:1px solid #b6c8d6;text-align:center;min-width:0}
+  .month strong{display:block;padding:9px 3px;color:#213b50}
+  .weeks,.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .weeks span{letter-spacing:0;font-size:.68rem;text-transform:none;padding:6px 0;border-top:1px solid #cad8e2;border-right:1px solid #d5e0e8;color:#435b6d;background:#f4f8fa}
+  .weeks span:last-child{border-right:0}
+  .row{border-top:1px solid var(--line)}
+  .track{position:relative;min-height:64px;background:#fff}
+  .slots{grid-template-columns:repeat(44,minmax(0,1fr));position:relative;min-height:64px}
+  .slot{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px 23px;border-right:1px solid #edf2f5}
+  .slot:nth-child(8n+1),.slot:nth-child(8n+2),.slot:nth-child(8n+3),.slot:nth-child(8n+4){background:#f4f8fb}
+  .slot:nth-child(4n){border-right-color:#c3d2de}
+  .bar{position:absolute;bottom:7px;height:13px;padding:0 6px;border-radius:4px;color:white;font-size:.65rem;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar.ongoing{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
+  .dot{border:1px solid #bdceda;background:#fff;color:#1b405d;min-width:30px;min-height:25px;padding:1px 4px;border-radius:6px;font-size:.77rem;line-height:1;font-weight:750;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px #14273b18}
+  .dot.month-marker{position:absolute;top:5px;width:calc(100% / 11 - 12px);margin-left:6px;color:#0b5b51;border-color:#94bfb7;background:#e8f5f0}
+  .dot.month-marker:hover,.dot.month-marker:focus-visible{color:white;background:#0b5b51}
+  .dot.critical{background:#fff0e4;color:#80350d;border-color:#da9d74}
+  .dot:hover,.dot:focus-visible{background:#172d40;color:white;border-color:#172d40}
+  .dot.critical:hover,.dot.critical:focus-visible{background:#8c3d17;border-color:#8c3d17}
+
+  .agenda{padding:0 17px}
+  .agenda-group + .agenda-group{margin-top:5px}
+  .agenda-group h2{margin:0 -17px;padding:10px 17px;font-size:.95rem}
+  .agenda-item{grid-template-columns:170px 1fr;gap:12px;padding:12px 0}
+  .agenda-item time,.agenda-item > span{font-size:.88rem}
+  .description{font-size:.86rem}
+  .badge{font-size:.78rem}
+  dialog{margin:auto;border-radius:14px;padding:22px;max-height:80vh;box-shadow:0 12px 55px #14273b36}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
-<p class="kicker">Diciembre de 2026 a octubre de 2027</p>
-<h1>Calendario de lanzamiento de franquicias</h1>
+  <p class="kicker">Diciembre de 2026 a octubre de 2027</p>
+  <h1>Calendario de lanzamiento de franquicias</h1>
 </header>
 <main>
-<div class="toolbar">
-<div class="switch" aria-label="Vista del calendario" role="group">
-<button type="button" id="timelineButton" aria-pressed="true">Cronograma</button>
-<button type="button" id="agendaButton" aria-pressed="false">Agenda</button>
-</div>
-<div class="right">
-<input type="search" id="query" placeholder="Buscar actividad o hito" aria-label="Buscar actividad o hito">
-<select id="activity" aria-label="Filtrar por actividad"><option value="">Todas las actividades</option></select>
-<label class="check"><input type="checkbox" id="critical">Solo hitos críticos</label>
-</div>
-</div>
-<div class="weeknav" id="weeknav">
-<label>Ir a <select id="jump" aria-label="Ir a un mes"></select></label>
-<span>Cuatro tramos por mes · días 1–7, 8–14, 15–21 y 22–fin de mes</span>
-</div>
-<div class="weeknav" id="agendaControls" hidden>
-<label>Organizar agenda <select id="agendaOrder">
-<option value="task">Por tarea</option>
-<option value="date">Por fecha</option>
-</select></label>
-</div>
-<section class="surface" aria-label="Plan de lanzamiento">
-<div id="timeline" class="scroll" tabindex="0" role="region" aria-label="Cronograma desplazable"></div>
-<div id="agenda" class="agenda" hidden></div>
-<p class="empty" id="empty" hidden>No hay resultados para estos filtros.</p>
-</section>
-<div class="meta">
-<div class="legend" id="legend"><span class="legend-dot"></span> Hito <span class="legend-dot critical"></span> Hito crítico</div>
-<span id="count" role="status"></span>
-</div>
-<aside class="notes" aria-label="Condiciones del plan" id="notes"></aside>
+  <div class="toolbar">
+    <div class="switch" role="group" aria-label="Vista del calendario">
+      <button type="button" id="timelineButton" aria-pressed="true">Cronograma</button>
+      <button type="button" id="monthButton" aria-pressed="false">Mes</button>
+      <button type="button" id="agendaButton" aria-pressed="false">Agenda</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="query" placeholder="Buscar actividad o hito" aria-label="Buscar actividad o hito" enterkeyhint="search">
+      <select id="activity" aria-label="Filtrar por actividad"><option value="">Todas las actividades</option></select>
+      <label class="check"><input type="checkbox" id="critical">Solo hitos críticos</label>
+    </div>
+  </div>
+
+  <div class="weeknav" id="weeknav">
+    <label>Ir a <select id="jump" aria-label="Ir a un mes"></select></label>
+    <span>Cuatro tramos por mes · días 1–7, 8–14, 15–21 y 22–fin de mes</span>
+  </div>
+  <div class="weeknav" id="agendaControls" hidden>
+    <label>Organizar agenda <select id="agendaOrder">
+      <option value="task">Por tarea</option>
+      <option value="date">Por fecha</option>
+    </select></label>
+  </div>
+
+  <section class="surface" aria-label="Plan de lanzamiento">
+    <div id="mobile" class="board" hidden>
+      <div class="monthnav" id="monthNav" role="group" aria-label="Elegir mes"></div>
+      <div class="monthhead"><h2 id="monthTitle"></h2><span id="monthMeta"></span></div>
+      <div class="ruler" aria-hidden="true"><span>1–7</span><span>8–14</span><span>15–21</span><span>22+</span></div>
+      <div class="mrows" id="mrows"></div>
+      <p class="empty" id="mempty" hidden></p>
+      <div class="mlegend"><span class="legend-dot"></span> Hito <span class="legend-dot critical"></span> Hito crítico</div>
+    </div>
+    <div id="timeline" class="scroll" tabindex="0" role="region" aria-label="Cronograma desplazable"></div>
+    <div id="agenda" class="agenda" hidden></div>
+    <p class="empty" id="empty" hidden>No hay resultados para estos filtros.</p>
+  </section>
+
+  <div class="meta">
+    <div class="legend" id="legend"><span class="legend-dot"></span> Hito <span class="legend-dot critical"></span> Hito crítico</div>
+    <span id="count" role="status"></span>
+  </div>
+  <aside class="notes" aria-label="Condiciones del plan" id="notes"></aside>
 </main>
 <div id="preview" class="tooltip" role="tooltip" hidden></div>
 <dialog id="detail" aria-labelledby="detailTitle">
-<div id="detailContent"></div>
-<form method="dialog"><button autofocus>Cerrar</button></form>
+  <div id="detailContent"></div>
+  <form method="dialog"><button>Cerrar</button></form>
 </dialog>
 <script type="application/json" id="source">{"rows": [{"name": "Expediente y escritura", "bars": [{"start": 3.292, "width": 15.226, "color": "#37628A", "label": ""}], "events": [{"date": "2026-12-20", "title": "Estructura", "critical": false, "x": 7.819, "high": true}, {"date": "2027-01-10", "title": "Expediente", "critical": false, "x": 16.461, "high": false}, {"date": "2027-01-15", "title": "Notaría", "critical": false, "x": 18.519, "high": true}]}, {"name": "Registro y consolidación", "bars": [{"start": 18.519, "width": 37.037, "color": "#37628A", "label": ""}], "events": [{"date": "2027-02-20", "title": "Registro, NRT y cuenta", "critical": true, "x": 33.333, "high": true}, {"date": "2027-03-31", "title": "Licencias y altas", "critical": false, "x": 49.383, "high": false}, {"date": "2027-04-15", "title": "Sociedad consolidada", "critical": false, "x": 55.556, "high": true}]}, {"name": "Marca y plataforma", "bars": [{"start": 7.407, "width": 13.169, "color": "#37628A", "label": ""}], "events": [{"date": "2026-12-19", "title": "Nombre", "critical": false, "x": 7.407, "high": true}, {"date": "2027-01-15", "title": "Solicitud de marca", "critical": false, "x": 18.519, "high": false}, {"date": "2027-01-20", "title": "Lanzamiento web", "critical": true, "x": 20.576, "high": true}]}, {"name": "Condiciones y contrato", "bars": [{"start": 3.292, "width": 21.811, "color": "#37628A", "label": ""}], "events": [{"date": "2027-01-31", "title": "Precio, canon, royalty y contrato firmables", "critical": false, "x": 25.103, "high": true}]}, {"name": "Preventa y captación", "bars": [{"start": 25.514, "width": 17.695, "color": "#08766C", "label": ""}, {"start": 43.21, "width": 18.93, "color": "#48778A", "label": "Lista de espera y cohorte 2"}], "events": [{"date": "2027-02-01", "title": "Abre la preventa", "critical": true, "x": 25.514, "high": true}, {"date": "2027-03-15", "title": "Cierra cohorte 1", "critical": false, "x": 42.798, "high": true}]}, {"name": "Entrevistas y selección", "bars": [{"startDate": "2027-02-22", "endDate": "2027-03-16", "period": "22 feb – 15 mar 2027", "color": "#08766C", "label": "Entrevistas"}], "events": [{"date": "2027-02-22", "title": "Inicio de entrevistas", "critical": false, "x": 5.761, "high": true}, {"date": "2027-03-15", "title": "Fin de entrevistas", "critical": false, "x": 42.798, "high": true}, {"date": "2027-03-31", "title": "3 pilotos elegidos", "critical": false, "x": 49.383, "high": true}]}, {"name": "Precontratos y traslado", "bars": [{"start": 49.794, "width": 5.761, "color": "#08766C", "label": ""}], "events": [{"date": "2027-04-15", "title": "Firma y reserva", "critical": true, "x": 55.556, "high": true}]}, {"name": "Onboarding y apertura", "bars": [{"start": 55.556, "width": 12.346, "color": "#08766C", "label": "30 días"}], "events": [{"date": "2027-05-15", "title": "3 pilotos operando", "critical": false, "x": 67.901, "high": true}]}, {"name": "Desarrollo de formación para chefs", "events": [], "bars": [{"startDate": "2027-01-20", "endDate": "2027-06-01", "period": "20 ene – may 2027", "color": "#72529B", "label": "Desde el lanzamiento de la nueva plataforma"}]}, {"name": "Lanzamiento de formación en plataforma", "events": [{"date": "2027-06", "title": "Lanzamiento de formación en plataforma", "critical": false}], "bars": [{"startDate": "2027-06-01", "period": "Desde junio de 2027", "color": "#08766C", "label": "Objetivo de ingresos: 10.000 € al mes"}]}, {"name": "Lanzamiento del programa", "bars": [], "events": [{"date": "2027-10", "title": "Lanzamiento del programa", "critical": false}]}], "notes": ["La firma y el cobro requieren sociedad registrada, NRT y cuenta bancaria.", "El onboarding se sitúa del 15 abr al 15 may, según el calendario mensual del plan."]}</script>
 <script>
@@ -135,20 +233,25 @@ const {rows, notes} = JSON.parse(document.getElementById('source').textContent);
 const get = id => document.getElementById(id);
 const timeline = get('timeline');
 const agenda = get('agenda');
+const mobile = get('mobile');
 const query = get('query');
 const activity = get('activity');
 const critical = get('critical');
 const detail = get('detail');
 const dates = new Intl.DateTimeFormat('es-ES', {dateStyle:'long', timeZone:'UTC'});
 const months = ['Dic','Ene','Feb','Mar','Abr','May','Jun','Jul'];
+const shortMonths = ['Dic','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct'];
 const boundaries = [0,12.79,25.46,36.94,49.84,62.19,74.86,87.21,100];
 const monthNames = ['Diciembre','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre'];
 const weekLabels = ['1–7','8–14','15–21','22+'];
 const preview = get('preview');
 const jump = get('jump');
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const narrow = matchMedia('(max-width: 759.98px)');
+const tabs = [['timelineButton','timeline'],['monthButton','month'],['agendaButton','agenda']];
 const explanations = {
     'Lanzamiento de formación en plataforma': 'Lanzamiento de la formación para chefs y captación de alumnos desde junio. La plataforma también servirá como canal de preventa de franquicias. Objetivo de ingresos de la formación: 10.000 € al mes.',
-    'Lanzamiento del programa': 'Lanzamiento del programa previsto para octubre de 2027, con el día pendiente de concretar.', 
+    'Lanzamiento del programa': 'Lanzamiento del programa previsto para octubre de 2027, con el día pendiente de concretar.',
     'Estructura': 'Definición de la estructura de la sociedad para preparar el expediente.',
     'Expediente': 'Hito de preparación del expediente societario previo a la notaría.',
     'Notaría': 'Paso por notaría para formalizar la escritura de la sociedad.',
@@ -167,7 +270,6 @@ const explanations = {
     'Firma y reserva': 'Firma y reserva de los pilotos seleccionados. La firma y el cobro requieren sociedad registrada, NRT y cuenta bancaria.',
     '3 pilotos operando': 'Objetivo de apertura con tres pilotos en operación al cierre del onboarding, previsto del 15 de abril al 15 de mayo.'
 };
-let view = 'timeline';
 
 function el(tag, text, className) {
     const node = document.createElement(tag);
@@ -198,6 +300,7 @@ function hidePreview() {
     preview.hidden = true;
 }
 function showPreview(marker, event, name) {
+    if (!canHover) return;
     preview.replaceChildren(...eventContent(event, name, true));
     preview.hidden = false;
     const anchor = marker.getBoundingClientRect();
@@ -205,6 +308,11 @@ function showPreview(marker, event, name) {
     const top = anchor.bottom + preview.offsetHeight + 20 < innerHeight ?
         anchor.bottom + 8 : Math.max(12, anchor.top - preview.offsetHeight - 8);
     Object.assign(preview.style, {left:left+'px', top:top+'px'});
+}
+function openDetail(event, name) {
+    hidePreview();
+    get('detailContent').replaceChildren(...eventContent(event, name, false));
+    detail.showModal();
 }
 function eventSlot(date) {
     const [,month,day = 1] = date.split('-').map(Number);
@@ -225,7 +333,14 @@ function weeklyPosition(value) {
     const elapsed = days * (value - boundaries[index]) / (boundaries[index+1] - boundaries[index]);
     return calendarPosition(index, elapsed, days);
 }
-function renderTimeline(visible) {
+function barRange(bar) {
+    const left = bar.startDate ? exactPosition(bar.startDate) : weeklyPosition(bar.start);
+    const right = bar.endDate ? exactPosition(bar.endDate) :
+        bar.startDate ? 100 : weeklyPosition(bar.start + bar.width);
+    return {left, right};
+}
+/* ---------- cronograma ancho (tablet y escritorio) ---------- */
+function renderGantt(visible) {
     const heading = el('div', '', 'line heading');
     const monthRow = el('div', '', 'months');
     monthNames.forEach((month, i) => {
@@ -250,9 +365,7 @@ function renderTimeline(visible) {
         track.append(slots);
         for (const bar of bars) {
             const item = el('span', bar.label, 'bar');
-            const left = bar.startDate ? exactPosition(bar.startDate) : weeklyPosition(bar.start);
-            const right = bar.endDate ? exactPosition(bar.endDate) :
-                bar.startDate ? 100 : weeklyPosition(bar.start + bar.width);
+            const {left, right} = barRange(bar);
             if (bar.startDate && !bar.endDate) item.className += ' ongoing';
             Object.assign(item.style, {left:left+'%', width:Math.max(0, right-left)+'%', backgroundColor:bar.color});
             if (bar.label) item.title = bar.label;
@@ -269,17 +382,121 @@ function renderTimeline(visible) {
             marker.addEventListener('focus', () => showPreview(marker, event, name));
             marker.addEventListener('pointerleave', hidePreview);
             marker.addEventListener('blur', hidePreview);
-            marker.addEventListener('click', () => {
-                hidePreview();
-                get('detailContent').replaceChildren(...eventContent(event, name, false));
-                detail.showModal();
-            });
+            marker.addEventListener('click', () => openDetail(event, name));
             weeks[eventSlot(event.date)].append(marker);
         }
         row.append(el('div', name, 'name'), track);
         timeline.append(row);
     }
 }
+/* ---------- vista de mes (móvil): tareas + hitos del mes ---------- */
+function monthIndexOf(date) {
+    const month = Number(date.split('-')[1]);
+    return month === 12 ? 0 : month;
+}
+function monthRange(index) {
+    return [100 * index / monthNames.length, 100 * (index + 1) / monthNames.length];
+}
+function initialMonth() {
+    const now = new Date();
+    const index = now.getFullYear() === 2026 && now.getMonth() === 11 ? 0 :
+        now.getFullYear() === 2027 ? now.getMonth() + 1 : -1;
+    return index >= 0 && index < monthNames.length ? index : 0;
+}
+let month = initialMonth();
+let view = narrow.matches ? 'month' : 'timeline';
+function chipFor(event, name) {
+    const monthOnly = event.date.length === 7;
+    const chip = el('button', '', 'chip' + (event.critical ? ' critical' : '') + (monthOnly ? ' monthonly' : ''));
+    chip.type = 'button';
+    chip.append(el('b', monthOnly ? shortMonths[monthIndexOf(event.date)] : String(Number(event.date.slice(-2)))),
+        el('span', event.title));
+    chip.setAttribute('aria-label', dateLabel(event.date) + ' · ' + event.title + (event.critical ? ' · Hito crítico' : ''));
+    chip.addEventListener('click', () => openDetail(event, name));
+    return chip;
+}
+function renderBoard(visible) {
+    const counts = monthNames.map(() => 0);
+    for (const row of visible) for (const event of row.events) counts[monthIndexOf(event.date)]++;
+    const nav = get('monthNav');
+    nav.replaceChildren(...monthNames.map((name, i) => {
+        const button = el('button', '', counts[i] ? '' : 'is-empty');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(i === month));
+        button.setAttribute('aria-label', name + ' de ' + (i === 0 ? '2026' : '2027') + ' · ' + counts[i] + (counts[i] === 1 ? ' hito' : ' hitos'));
+        button.append(el('span', shortMonths[i]), el('span', String(counts[i]), 'n'));
+        button.addEventListener('click', () => selectMonth(i));
+        return button;
+    }));
+    const [start, end] = monthRange(month);
+    const box = get('mrows');
+    box.replaceChildren();
+    let shown = 0;
+    for (const {name, bars, events} of visible) {
+        const monthEvents = events.filter(event => monthIndexOf(event.date) === month)
+            .sort((a, b) => a.date.localeCompare(b.date));
+        const segments = [];
+        for (const bar of bars) {
+            const {left, right} = barRange(bar);
+            if (right <= start || left >= end) continue;
+            const from = Math.max(left, start), to = Math.min(right, end);
+            const offset = Math.max(0, Math.min(99, (from - start) / (end - start) * 100));
+            segments.push({
+                offset,
+                width: Math.max(1.2, Math.min(100 - offset, (to - from) / (end - start) * 100)),
+                color: bar.color,
+                fromLeft: left < start - 0.01,
+                toRight: right > end + 0.01,
+                label: bar.label
+            });
+        }
+        if (!monthEvents.length && !segments.length) continue;
+        shown++;
+        const card = el('article', '', 'mcard');
+        card.append(el('h3', name));
+        if (segments.length) {
+            const track = el('div', '', 'mtrack');
+            track.setAttribute('aria-hidden', 'true');
+            for (const segment of segments) {
+                const item = el('i');
+                item.style.left = segment.offset + '%';
+                item.style.width = segment.width + '%';
+                item.style.background = segment.color;
+                if (segment.fromLeft) item.className = 'from-left';
+                if (segment.toRight) item.className += ' to-right';
+                if (segment.label) item.title = segment.label;
+                track.append(item);
+            }
+            card.append(track);
+        }
+        if (monthEvents.length) {
+            const chips = el('div', '', 'chips');
+            chips.append(...monthEvents.map(event => chipFor(event, name)));
+            card.append(chips);
+        }
+        box.append(card);
+    }
+    const total = counts[month];
+    get('monthTitle').textContent = monthNames[month] + ' de ' + (month === 0 ? '2026' : '2027');
+    get('monthMeta').textContent = total ? total + (total === 1 ? ' hito' : ' hitos') + ' · ' + shown + (shown === 1 ? ' tarea' : ' tareas') : 'sin hitos';
+    const empty = get('mempty');
+    empty.hidden = shown > 0;
+    const first = counts.findIndex(count => count > 0);
+    empty.replaceChildren(document.createTextNode('Nada previsto en ' + monthNames[month].toLowerCase() + ' con estos filtros.'));
+    if (first >= 0 && first !== month) {
+        const link = el('button', 'Ver ' + monthNames[first].toLowerCase(), 'inline-link');
+        link.type = 'button';
+        link.addEventListener('click', () => selectMonth(first));
+        empty.append(' ', link);
+    }
+}
+function selectMonth(index) {
+    month = index;
+    render();
+    const active = get('monthNav').querySelector('[aria-pressed=true]');
+    if (active) active.scrollIntoView({block:'nearest', inline:'center'});
+}
+/* ---------- agenda ---------- */
 function agendaItem(when, title, activityName, description, isCritical) {
     const item = el('article', '', 'agenda-item');
     const body = el('div');
@@ -315,11 +532,12 @@ function renderAgenda(events, visible) {
         const periods = bars.filter(bar => bar.label);
         if (!milestones.length && !periods.length) continue;
         const group = el('section', '', 'agenda-group');
-        group.append(el('h2', name), ...periods.map(bar => agendaPeriod(bar)),
+        group.append(el('h2', name), ...periods.map(bar => agendaPeriod(bar, name)),
             ...milestones.map(event => agendaEvent(event)));
         agenda.append(group);
     }
 }
+/* ---------- estado y render ---------- */
 function render() {
     hidePreview();
     const term = normalize(query.value);
@@ -336,43 +554,51 @@ function render() {
     const events = visible.flatMap(row => row.events.map(event => ({...event, name:row.name})))
         .sort((a,b) => a.date.localeCompare(b.date));
     const hasAgenda = events.length || visible.some(row => row.bars.some(bar => bar.label));
-    timeline.hidden = view !== 'timeline' || !visible.length;
-    agenda.hidden = view !== 'agenda' || !hasAgenda;
-    get('empty').hidden = !timeline.hidden || !agenda.hidden;
-    get('legend').hidden = view !== 'timeline';
-    get('weeknav').hidden = timeline.hidden;
-    get('agendaControls').hidden = view !== 'agenda';
+    const isNarrow = narrow.matches;
+    const current = isNarrow && view === 'timeline' ? 'month' : view;
+    for (const [id, value] of tabs) get(id).setAttribute('aria-pressed', String(current === value));
+    timeline.hidden = current !== 'timeline' || !visible.length;
+    mobile.hidden = current !== 'month' || !visible.length;
+    agenda.hidden = current !== 'agenda' || !hasAgenda;
+    get('empty').hidden = !timeline.hidden || !mobile.hidden || !agenda.hidden;
+    get('legend').hidden = current !== 'timeline';
+    get('weeknav').hidden = current !== 'timeline';
+    get('agendaControls').hidden = current !== 'agenda';
     get('count').textContent = events.length + (events.length === 1 ? ' hito' : ' hitos');
-    if (!timeline.hidden) renderTimeline(visible);
+    if (!timeline.hidden) renderGantt(visible);
+    if (!mobile.hidden) renderBoard(visible);
     if (!agenda.hidden) renderAgenda(events, visible);
 }
 for (const row of rows) activity.add(new Option(row.name, row.name));
 for (const note of notes) get('notes').append(el('p', note));
-for (const [id, value] of [['timelineButton','timeline'],['agendaButton','agenda']]) {
+for (const [id, value] of tabs) {
     get(id).addEventListener('click', () => {
         view = value;
-        get('timelineButton').setAttribute('aria-pressed', view === 'timeline');
-        get('agendaButton').setAttribute('aria-pressed', view === 'agenda');
         render();
     });
 }
 jump.add(new Option('Selecciona un mes', ''));
 monthNames.forEach((month, i) => jump.add(new Option(month + ' ' + (i === 0 ? '2026' : '2027'), i)));
 jump.addEventListener('change', () => {
-    const month = timeline.querySelectorAll('.month')[Number(jump.value)];
-    timeline.scrollLeft += month.getBoundingClientRect().left - timeline.getBoundingClientRect().left -
+    const target = timeline.querySelectorAll('.month')[Number(jump.value)];
+    timeline.scrollLeft += target.getBoundingClientRect().left - timeline.getBoundingClientRect().left -
         timeline.querySelector('.name').offsetWidth;
     jump.value = '';
 });
 timeline.addEventListener('scroll', hidePreview);
 window.addEventListener('scroll', hidePreview);
 window.addEventListener('resize', hidePreview);
+if (narrow.addEventListener) narrow.addEventListener('change', () => {
+    if (narrow.matches && view === 'timeline') view = 'month';
+    render();
+});
 document.addEventListener('keydown', event => { if (event.key === 'Escape') hidePreview(); });
 query.addEventListener('input', render);
 activity.addEventListener('change', render);
 critical.addEventListener('change', render);
 get('agendaOrder').addEventListener('change', render);
 render();
+if (narrow.matches) selectMonth(month);
 </script>
 </body>
 </html>
